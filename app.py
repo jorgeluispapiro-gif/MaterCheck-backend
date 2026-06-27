@@ -1,7 +1,7 @@
 from flask import Flask
 from flask_restx import Api, Resource, fields
 from database import SessaoBanco
-from models import Usuario
+from models import Checklist, Usuario
 
 app = Flask(__name__)
 
@@ -15,6 +15,11 @@ def inicio():
 api = Api(app, version='1.0', title='MaterCheck API', description='API para organização da jornada da Maternidade', doc='/docs', prefix='/api')
 modelo_usuario = api.model("Usuario", {"nome" : fields.String(required=True, description="Nome do usuário"), 
 "email" : fields.String(required=True, description="Email do usuário")})
+modelo_checklist = api.model("Checklist", {
+    "titulo": fields.String(required=True, description="Título do checklist"),
+    "descricao": fields.String(required=False, description="Descrição do checklist"),
+    "usuario_id": fields.Integer(required=True, description="ID do usuário criador")
+})
 
 @api.route('/usuarios')
 class Usuarios(Resource):
@@ -72,6 +77,84 @@ class UsuarioPorId(Resource):
             sessao.commit()
 
             return {'mensagem': 'Usuário excluído!'}, 200
+        finally:
+            sessao.close()
+
+
+@api.route('/checklists')
+class Checklists(Resource):
+
+    def get(self):
+        sessao = SessaoBanco()
+        try:
+            checklists = sessao.query(Checklist).all()
+            resultado = []
+
+            for checklist in checklists:
+                resultado.append({
+                    'id': checklist.id,
+                    'titulo': checklist.titulo,
+                    'descricao': checklist.descricao,
+                    'origem': checklist.origem,
+                    'usuario_id': checklist.usuario_id
+                })
+
+            return resultado, 200
+        finally:
+            sessao.close()
+
+    @api.expect(modelo_checklist)
+    def post(self):
+        dados = api.payload
+        sessao = SessaoBanco()
+
+        try:
+            usuario = sessao.query(Usuario).filter_by(id=dados['usuario_id']).first()
+
+            if usuario is None:
+                return {'mensagem': 'Usuário não encontrado.'}, 404
+
+            novo_checklist = Checklist(
+                titulo=dados['titulo'],
+                descricao=dados.get('descricao'),
+                origem='usuario',
+                usuario_id=dados['usuario_id']
+            )
+
+            sessao.add(novo_checklist)
+            sessao.commit()
+            sessao.refresh(novo_checklist)
+
+            return {
+                'id': novo_checklist.id,
+                'titulo': novo_checklist.titulo,
+                'descricao': novo_checklist.descricao,
+                'origem': novo_checklist.origem,
+                'usuario_id': novo_checklist.usuario_id
+            }, 201
+        finally:
+            sessao.close()
+
+
+@api.route('/checklists/<int:id>')
+class ChecklistPorId(Resource):
+
+    def delete(self, id):
+        sessao = SessaoBanco()
+
+        try:
+            checklist = sessao.query(Checklist).filter_by(id=id).first()
+
+            if checklist is None:
+                return {'mensagem': 'Checklist não encontrado.'}, 404
+
+            if checklist.origem == 'sistema':
+                return {'mensagem': 'Checklists oficiais do MaterCheck não podem ser excluídos.'}, 403
+
+            sessao.delete(checklist)
+            sessao.commit()
+
+            return {'mensagem': 'Checklist excluído com sucesso.'}, 200
         finally:
             sessao.close()
 
