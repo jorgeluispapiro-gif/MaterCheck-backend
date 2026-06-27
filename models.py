@@ -24,3 +24,16 @@ class Checklist(Base):
     data_criacao = Column(DateTime, default=datetime.now)
 
     usuario = relationship("Usuario", back_populates="checklists")
+    itens = relationship("ItemChecklist", back_populates="checklist", cascade="all, delete-orphan")
+
+
+class ItemChecklist(Base):
+    __tablename__ = "itens_checklist"
+
+    id = Column(Integer, primary_key=True)
+    checklist_id = Column(Integer, ForeignKey("checklists.id", ondelete="CASCADE"), nullable=False)
+    texto = Column(Text, nullable=False)
+    ordem = Column(Integer, nullable=True)
+    obrigatorio = Column(Integer, default=1)
+
+    checklist = relationship("Checklist", back_populates="itens")

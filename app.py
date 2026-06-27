@@ -1,7 +1,7 @@
 from flask import Flask
 from flask_restx import Api, Resource, fields
 from database import SessaoBanco
-from models import Checklist, Usuario
+from models import Checklist, ItemChecklist, Usuario
 
 app = Flask(__name__)
 
@@ -155,6 +155,35 @@ class ChecklistPorId(Resource):
             sessao.commit()
 
             return {'mensagem': 'Checklist excluído com sucesso.'}, 200
+        finally:
+            sessao.close()
+
+
+@api.route('/checklists/<int:id>/itens')
+class ItensDoChecklist(Resource):
+
+    def get(self, id):
+        sessao = SessaoBanco()
+
+        try:
+            checklist = sessao.query(Checklist).filter_by(id=id).first()
+
+            if checklist is None:
+                return {'mensagem': 'Checklist não encontrado.'}, 404
+
+            itens = sessao.query(ItemChecklist).filter_by(checklist_id=id).order_by(ItemChecklist.ordem).all()
+            resultado = []
+
+            for item in itens:
+                resultado.append({
+                    'id': item.id,
+                    'checklist_id': item.checklist_id,
+                    'texto': item.texto,
+                    'ordem': item.ordem,
+                    'obrigatorio': item.obrigatorio
+                })
+
+            return resultado, 200
         finally:
             sessao.close()
 
