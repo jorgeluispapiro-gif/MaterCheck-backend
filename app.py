@@ -1,7 +1,8 @@
+from datetime import datetime
 from flask import Flask
 from flask_restx import Api, Resource, fields
 from database import SessaoBanco
-from models import Checklist, ItemChecklist, Usuario
+from models import Checklist, Execucao, ItemChecklist, RespostaItem, Usuario
 
 app = Flask(__name__)
 
@@ -19,6 +20,15 @@ modelo_checklist = api.model("Checklist", {
     "titulo": fields.String(required=True, description="Título do checklist"),
     "descricao": fields.String(required=False, description="Descrição do checklist"),
     "usuario_id": fields.Integer(required=True, description="ID do usuário criador")
+})
+modelo_resposta_item = api.model("RespostaItem", {
+    "item_id": fields.Integer(required=True, description="ID do item modelo respondido"),
+    "status": fields.String(required=True, description="Status da resposta"),
+    "comentario": fields.String(required=False, description="Comentário da usuária")
+})
+modelo_execucao = api.model("Execucao", {
+    "usuario_id": fields.Integer(required=True, description="ID do usuário que iniciou o checklist"),
+    "checklist_id": fields.Integer(required=True, description="ID do checklist que será executado")
 })
 
 @api.route('/usuarios')
@@ -184,6 +194,136 @@ class ItensDoChecklist(Resource):
                 })
 
             return resultado, 200
+        finally:
+            sessao.close()
+
+
+@api.route('/execucoes')
+class Execucoes(Resource):
+
+    def get(self):
+        sessao = SessaoBanco()
+
+        try:
+            execucoes = sessao.query(Execucao).all()
+            resultado = []
+
+            for execucao in execucoes:
+                resultado.append({
+                    'id': execucao.id,
+                    'usuario_id': execucao.usuario_id,
+                    'checklist_id': execucao.checklist_id,
+                    'data_inicio': execucao.data_inicio.isoformat(),
+                    'data_ultima_atualizacao': execucao.data_ultima_atualizacao.isoformat()
+                })
+
+            return resultado, 200
+        finally:
+            sessao.close()
+
+    @api.expect(modelo_execucao)
+    def post(self):
+        dados = api.payload
+        sessao = SessaoBanco()
+
+        try:
+            usuario = sessao.query(Usuario).filter_by(id=dados['usuario_id']).first()
+
+            if usuario is None:
+                return {'mensagem': 'Usuário não encontrado.'}, 404
+
+            checklist = sessao.query(Checklist).filter_by(id=dados['checklist_id']).first()
+
+            if checklist is None:
+                return {'mensagem': 'Checklist não encontrado.'}, 404
+
+            agora = datetime.now()
+            nova_execucao = Execucao(
+                usuario_id=dados['usuario_id'],
+                checklist_id=dados['checklist_id'],
+                data_inicio=agora,
+                data_ultima_atualizacao=agora
+            )
+
+            sessao.add(nova_execucao)
+            sessao.commit()
+            sessao.refresh(nova_execucao)
+
+            return {
+                'mensagem': 'Execução iniciada com sucesso.',
+                'id': nova_execucao.id,
+                'usuario_id': nova_execucao.usuario_id,
+                'checklist_id': nova_execucao.checklist_id,
+                'data_inicio': nova_execucao.data_inicio.isoformat(),
+                'data_ultima_atualizacao': nova_execucao.data_ultima_atualizacao.isoformat()
+            }, 201
+        finally:
+            sessao.close()
+
+
+@api.route('/execucoes/<int:id>/respostas')
+class RespostasDaExecucao(Resource):
+
+    @api.expect(modelo_resposta_item)
+    def post(self, id):
+        status_permitidos = ['pendente', 'concluido', 'nao_conforme', 'nao_aplica']
+        dados = api.payload
+        sessao = SessaoBanco()
+
+        try:
+            execucao = sessao.query(Execucao).filter_by(id=id).first()
+
+            if execucao is None:
+                return {'mensagem': 'Execução não encontrada.'}, 404
+
+            item = sessao.query(ItemChecklist).filter_by(id=dados['item_id']).first()
+
+            if item is None:
+                return {'mensagem': 'Item do checklist não encontrado.'}, 404
+
+            if item.checklist_id != execucao.checklist_id:
+                return {
+                    'mensagem': 'O item informado não pertence ao checklist desta execução.'
+                }, 400
+
+            if dados['status'] not in status_permitidos:
+                return {
+                    'mensagem': 'Status inválido.',
+                    'status_permitidos': status_permitidos
+                }, 400
+
+            resposta = sessao.query(RespostaItem).filter_by(
+                execucao_id=id,
+                item_id=dados['item_id']
+            ).first()
+
+            agora = datetime.now()
+
+            if resposta is None:
+                resposta = RespostaItem(
+                    execucao_id=id,
+                    item_id=dados['item_id'],
+                    status=dados['status'],
+                    comentario=dados.get('comentario'),
+                    data_resposta=agora
+                )
+                sessao.add(resposta)
+                status_http = 201
+            else:
+                resposta.status = dados['status']
+                resposta.comentario = dados.get('comentario')
+                resposta.data_resposta = agora
+                status_http = 200
+
+            execucao.data_ultima_atualizacao = agora
+            sessao.commit()
+
+            return {
+                'mensagem': 'Resposta registrada com sucesso.',
+                'execucao_id': resposta.execucao_id,
+                'item_id': resposta.item_id,
+                'status': resposta.status
+            }, status_http
         finally:
             sessao.close()
 
