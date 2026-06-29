@@ -327,6 +327,64 @@ class RespostasDaExecucao(Resource):
         finally:
             sessao.close()
 
+
+@api.route('/execucoes/<int:id>/metricas')
+class MetricasDaExecucao(Resource):
+
+    def get(self, id):
+        sessao = SessaoBanco()
+
+        try:
+            execucao = sessao.query(Execucao).filter_by(id=id).first()
+
+            if execucao is None:
+                return {'mensagem': 'Execução não encontrada.'}, 404
+
+            total_itens = sessao.query(ItemChecklist).filter_by(
+                checklist_id=execucao.checklist_id
+            ).count()
+
+            respostas = sessao.query(RespostaItem).filter_by(execucao_id=id).all()
+            concluidos = 0
+            pendente_registrado = 0
+            nao_conformes = 0
+            nao_aplica = 0
+
+            for resposta in respostas:
+                if resposta.status == 'concluido':
+                    concluidos += 1
+                elif resposta.status == 'pendente':
+                    pendente_registrado += 1
+                elif resposta.status == 'nao_conforme':
+                    nao_conformes += 1
+                elif resposta.status == 'nao_aplica':
+                    nao_aplica += 1
+
+            itens_respondidos = len(respostas)
+            sem_resposta = total_itens - itens_respondidos
+            pendentes = pendente_registrado + sem_resposta
+
+            if total_itens == 0:
+                percentual_concluido = 0
+            else:
+                percentual_concluido = round((concluidos / total_itens) * 100, 2)
+
+            return {
+                'execucao_id': execucao.id,
+                'checklist_id': execucao.checklist_id,
+                'total_itens': total_itens,
+                'itens_respondidos': itens_respondidos,
+                'concluidos': concluidos,
+                'pendentes': pendentes,
+                'pendente_registrado': pendente_registrado,
+                'sem_resposta': sem_resposta,
+                'nao_conformes': nao_conformes,
+                'nao_aplica': nao_aplica,
+                'percentual_concluido': percentual_concluido
+            }, 200
+        finally:
+            sessao.close()
+
 if __name__ == '__main__':
     app.run(debug=True)
     # O modo debug foi ativado apenas para desenvolvimento local por ser um MVP. Em produção, o modo debug deve ser desativado para segurança e desempenho conforme pesquisei
