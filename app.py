@@ -1,11 +1,16 @@
 import random
 from datetime import datetime
 from flask import Flask
+from flask_cors import CORS
 from flask_restx import Api, Resource, fields
 from database import SessaoBanco
 from models import Checklist, Execucao, ItemChecklist, MensagemApoio, RespostaItem, Usuario
 
 app = Flask(__name__)
+
+# CORS permite que o frontend separado, aberto diretamente pelo index.html,
+# consiga consumir a API Flask durante o desenvolvimento do MVP.
+CORS(app)
 
 # Flask-RESTX foi usado para organizar a API em recursos REST
 # e gerar automaticamente a documentação Swagger em /docs.
@@ -58,6 +63,11 @@ class Usuarios(Resource):
         sessao = SessaoBanco()
 
         try:
+            usuario_existente = sessao.query(Usuario).filter_by(email=dados['email']).first()
+
+            if usuario_existente is not None:
+                return {'mensagem': 'E-mail já cadastrado.'}, 400
+
             novo_usuario = Usuario(
                 nome=dados['nome'],
                 email=dados['email']
