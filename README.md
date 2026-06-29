@@ -117,10 +117,38 @@ O usuário existe apenas para demonstrar vínculo entre dados no banco.
 
 Em uma versão real, seria necessário implementar autenticação, controle de acesso e tratamento adequado de dados sensíveis.
 
+## Limitações do MVP
+
+Este backend está adequado para demonstrar o conceito do MaterCheck em um trabalho acadêmico, incluindo:
+
+- API Flask funcionando;
+- rotas `GET`, `POST` e `DELETE`;
+- banco SQLite;
+- tabelas relacionadas;
+- documentação Swagger;
+- consumo por frontend separado;
+- README e versionamento com Git.
+
+Por se tratar de um MVP acadêmico, o backend não deve ser considerado uma aplicação pronta para produção. Uma versão real exigiria autenticação, controle de acesso por usuário, proteção adequada de dados sensíveis, validações mais robustas, logs, backup, testes automatizados e configuração em servidor de produção.
+
+No MVP, o usuário simples serve apenas para demonstrar vínculo entre dados, por exemplo:
+
+```text
+Usuário
+↓
+Checklist
+↓
+Execução
+↓
+Respostas dos itens
+```
+
+Em uma aplicação real, seria necessário impedir que uma pessoa acessasse ou alterasse dados de outra pessoa sem autorização.
+
 ## Aviso Ético e de Segurança
 
 Este é um MVP acadêmico.
 
 O MaterCheck oferece apoio organizacional e mensagens de acolhimento leve. Ele não realiza diagnóstico, não promete resultados e não substitui orientação médica, psicológica ou profissional.
 
-O MVP deve usar dados fictícios ou demonstrativos e não deve ser usado em produção para armazenar dados reais de saúde.
+O MVP deve usar dados fictícios ou demonstrativos e não deve ser usado em produção para armazenar dados reais de saúde, maternidade, pré-natal, parto ou pós-parto.
