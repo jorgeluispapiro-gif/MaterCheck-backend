@@ -1,8 +1,9 @@
+import random
 from datetime import datetime
 from flask import Flask
 from flask_restx import Api, Resource, fields
 from database import SessaoBanco
-from models import Checklist, Execucao, ItemChecklist, RespostaItem, Usuario
+from models import Checklist, Execucao, ItemChecklist, MensagemApoio, RespostaItem, Usuario
 
 app = Flask(__name__)
 
@@ -381,6 +382,29 @@ class MetricasDaExecucao(Resource):
                 'nao_conformes': nao_conformes,
                 'nao_aplica': nao_aplica,
                 'percentual_concluido': percentual_concluido
+            }, 200
+        finally:
+            sessao.close()
+
+
+@api.route('/mensagens/apoio')
+class MensagensApoio(Resource):
+
+    def get(self):
+        sessao = SessaoBanco()
+
+        try:
+            mensagens = sessao.query(MensagemApoio).filter_by(ativo=1).all()
+
+            if not mensagens:
+                return {'mensagem': 'Nenhuma mensagem de apoio ativa encontrada.'}, 404
+
+            mensagem_escolhida = random.choice(mensagens)
+
+            return {
+                'id': mensagem_escolhida.id,
+                'contexto': mensagem_escolhida.contexto,
+                'texto': mensagem_escolhida.texto
             }, 200
         finally:
             sessao.close()

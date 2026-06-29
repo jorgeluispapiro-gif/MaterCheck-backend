@@ -71,3 +71,12 @@ class RespostaItem(Base):
 
     execucao = relationship("Execucao", back_populates="respostas")
     item = relationship("ItemChecklist", back_populates="respostas")
+
+
+class MensagemApoio(Base):
+    __tablename__ = "mensagens_apoio"
+
+    id = Column(Integer, primary_key=True)
+    contexto = Column(String(50), nullable=False)
+    texto = Column(Text, nullable=False)
+    ativo = Column(Integer, default=1)
