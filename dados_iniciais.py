@@ -147,6 +147,207 @@ mensagens_apoio = [
 ]
 
 
+checklists_oficiais = [
+    {
+        "titulo": "Consulta de pré-natal: antes, durante e depois",
+        "descricao": (
+            "Caminho: Pré-natal. Pergunta-guia: Como me preparar e registrar cada consulta de pré-natal? "
+            "Periodicidade recomendada: a cada consulta."
+        ),
+        "itens": [
+            "Confirmar data e horário da próxima consulta de pré-natal",
+            "Confirmar local da consulta",
+            "Separar documento de identificação",
+            "Separar CPF",
+            "Separar cartão do SUS ou dados do plano de saúde",
+            "Separar Caderneta da Gestante",
+            "Separar exames anteriores",
+            "Separar receitas ou orientações anteriores",
+            "Anotar principais dúvidas antes da consulta",
+            "Anotar sintomas ou desconfortos desde a última consulta",
+            "Anotar mudanças importantes percebidas desde a última consulta",
+            "Anotar medicamentos, vitaminas ou suplementos em uso",
+            "Anotar se houve atendimento de urgência desde a última consulta",
+            "Anotar se houve sangramento, dor intensa, febre ou outro sinal que preocupou",
+            "Anotar questões sobre alimentação para perguntar ao profissional",
+            "Anotar questões sobre sono, cansaço ou rotina",
+            "Anotar questões sobre trabalho, esforço físico ou deslocamento",
+            "Anotar dúvidas sobre atividade física, se houver",
+            "Anotar dúvidas sobre saúde emocional",
+            "Perguntar sobre exames solicitados",
+            "Registrar exames solicitados na consulta",
+            "Registrar orientações recebidas",
+            "Registrar medicamentos, vitaminas ou suplementos orientados pelo profissional",
+            "Registrar encaminhamentos para outros profissionais ou serviços",
+            "Registrar data prevista de retorno",
+            "Registrar documentos ou resultados que precisam ser levados na próxima consulta",
+            "Registrar se a Caderneta da Gestante foi atualizada",
+            "Registrar observações livres sobre a consulta"
+        ]
+    },
+    {
+        "titulo": "Exames, vacinas e documentos do pré-natal",
+        "descricao": (
+            "Caminho: Pré-natal. Pergunta-guia: Como acompanhar exames, vacinas e documentos da gestação? "
+            "Checklist organizacional sobre o que foi solicitado ou orientado pela equipe de saúde."
+        ),
+        "itens": [
+            "Registrar quais exames foram solicitados pelo profissional de saúde",
+            "Registrar a data em que os exames foram solicitados",
+            "Registrar onde os exames serão realizados",
+            "Registrar se há necessidade de agendamento",
+            "Registrar se há preparo necessário informado pelo serviço de saúde",
+            "Registrar a data marcada para realização dos exames",
+            "Marcar exames como realizados após a coleta ou procedimento",
+            "Registrar se os resultados já foram recebidos",
+            "Separar resultados para levar à próxima consulta",
+            "Anotar dúvidas sobre resultados para conversar com a equipe de saúde",
+            "Registrar exames que ainda estão pendentes",
+            "Registrar motivo da pendência, se houver",
+            "Registrar se houve dificuldade para agendar ou realizar algum exame",
+            "Registrar se foi solicitada nova coleta ou repetição de exame",
+            "Registrar se recebeu orientação sobre atualização vacinal",
+            "Conferir cartão de vacinas com a equipe de saúde",
+            "Registrar vacinas orientadas pelo serviço de saúde",
+            "Registrar data prevista para vacinação, se informada",
+            "Registrar vacina já realizada, se houver orientação profissional",
+            "Registrar reações ou dúvidas para conversar com a equipe de saúde",
+            "Conferir se a Caderneta da Gestante está preenchida",
+            "Conferir se consultas foram registradas na Caderneta",
+            "Conferir se exames foram registrados na Caderneta",
+            "Conferir se vacinas foram registradas na Caderneta",
+            "Criar ou atualizar pasta física/digital da gestação",
+            "Salvar foto ou cópia digital dos principais documentos, se desejar",
+            "Registrar documentos que precisam ser levados em próximas consultas",
+            "Registrar observações livres sobre exames, vacinas e documentos"
+        ]
+    },
+    {
+        "titulo": "Preparação para o parto e mala da maternidade",
+        "descricao": (
+            "Caminho: Preparação para o parto. Pergunta-guia: Como me preparar para o dia do parto? "
+            "Periodicidade recomendada: revisar a partir do sexto mês e semanalmente no final da gestação."
+        ),
+        "itens": [
+            "Confirmar maternidade ou serviço de referência",
+            "Salvar telefone da maternidade ou serviço de referência",
+            "Salvar endereço da maternidade",
+            "Verificar rota principal até a maternidade",
+            "Verificar rota alternativa até a maternidade",
+            "Planejar meio de transporte",
+            "Definir quem será acompanhante",
+            "Salvar telefone do acompanhante",
+            "Salvar contato de familiares ou rede de apoio",
+            "Separar documento de identificação da mãe",
+            "Separar CPF",
+            "Separar cartão do SUS ou plano de saúde",
+            "Separar Caderneta da Gestante",
+            "Separar exames recentes",
+            "Separar orientações médicas ou documentos solicitados",
+            "Separar roupas confortáveis para a mãe",
+            "Separar roupa para saída da maternidade",
+            "Separar chinelo ou calçado confortável",
+            "Separar itens de higiene pessoal da mãe",
+            "Separar absorventes ou itens de pós-parto conforme orientação recebida",
+            "Separar carregador de celular",
+            "Separar lista de contatos importantes",
+            "Separar roupas do bebê em trocas organizadas",
+            "Separar meias do bebê",
+            "Separar touca do bebê",
+            "Separar manta ou cobertor do bebê",
+            "Separar fraldas",
+            "Separar itens básicos de higiene do bebê",
+            "Separar roupa de saída do bebê",
+            "Identificar sacolas ou separar por conjuntos de uso",
+            "Conferir se as roupas do bebê estão lavadas e organizadas",
+            "Registrar pendências de compra",
+            "Registrar pendências de lavagem ou organização",
+            "Registrar dúvidas sobre quando procurar a maternidade",
+            "Registrar orientações recebidas sobre sinais de trabalho de parto",
+            "Registrar observações livres sobre a preparação para o parto"
+        ]
+    },
+    {
+        "titulo": "Pós-parto no hospital e alta",
+        "descricao": (
+            "Caminho: Pós-parto e primeiros cuidados. Pergunta-guia: O bebê nasceu, "
+            "o que preciso acompanhar antes da alta?"
+        ),
+        "itens": [
+            "Registrar data e horário do nascimento",
+            "Registrar nome da maternidade ou hospital",
+            "Registrar nome do profissional ou equipe de referência, se informado",
+            "Registrar orientações recebidas sobre recuperação da mãe",
+            "Registrar orientações recebidas sobre cuidados com o bebê",
+            "Anotar dúvidas para médico, enfermagem ou equipe de apoio",
+            "Anotar intercorrências observadas com a mãe",
+            "Anotar intercorrências observadas com o bebê",
+            "Registrar orientações sobre amamentação",
+            "Registrar dificuldades ou dúvidas sobre amamentação",
+            "Registrar se recebeu orientação sobre pega, posição ou frequência das mamadas",
+            "Registrar se recebeu orientação sobre sinais de alerta para a mãe",
+            "Registrar se recebeu orientação sobre sinais de alerta para o bebê",
+            "Registrar se recebeu orientação sobre retorno da mãe",
+            "Registrar se recebeu orientação sobre primeira consulta do bebê",
+            "Registrar contatos de emergência ou serviço de referência",
+            "Verificar documentos entregues pela maternidade",
+            "Verificar orientações sobre certidão de nascimento",
+            "Verificar orientações sobre declaração de nascido vivo",
+            "Registrar se recebeu orientação sobre Teste do Pezinho",
+            "Registrar data prevista para realização do Teste do Pezinho",
+            "Registrar se recebeu orientação sobre Teste do Olhinho",
+            "Registrar se recebeu orientação sobre Teste da Orelhinha",
+            "Registrar se recebeu orientação sobre Teste do Coraçãozinho",
+            "Registrar dúvidas sobre testes neonatais",
+            "Organizar documentos do bebê",
+            "Organizar documentos da mãe para alta",
+            "Registrar informações sobre alta hospitalar",
+            "Registrar medicamentos ou cuidados orientados para a mãe",
+            "Registrar cuidados orientados para o bebê",
+            "Registrar data ou orientação de retorno ao serviço de saúde",
+            "Registrar observações livres sobre internação e alta"
+        ]
+    },
+    {
+        "titulo": "Primeiros dias em casa com o bebê",
+        "descricao": (
+            "Caminho: Pós-parto e primeiros cuidados. Pergunta-guia: Voltei para casa, "
+            "o que preciso observar e organizar?"
+        ),
+        "itens": [
+            "Registrar como foi a primeira noite em casa",
+            "Registrar principais dúvidas do dia",
+            "Registrar orientações recebidas na alta",
+            "Separar documentos para a primeira consulta do bebê",
+            "Separar documentos para retorno da mãe",
+            "Registrar data da primeira consulta do bebê",
+            "Registrar data do retorno da mãe",
+            "Registrar dúvidas sobre amamentação",
+            "Registrar dificuldades com amamentação, se houver",
+            "Registrar dúvidas sobre sono e rotina",
+            "Registrar dúvidas sobre banho e higiene",
+            "Registrar dúvidas sobre troca de fraldas",
+            "Registrar dúvidas sobre cuidados com umbigo, se houver orientação recebida",
+            "Registrar observações sobre alimentação do bebê",
+            "Registrar observações sobre sono do bebê",
+            "Registrar observações sobre choro ou desconforto",
+            "Registrar sinais ou situações que precisam ser relatadas ao profissional",
+            "Registrar como a mãe está se sentindo fisicamente",
+            "Registrar como a mãe está se sentindo emocionalmente",
+            "Registrar necessidade de ajuda em casa",
+            "Definir pessoa de apoio para tarefas domésticas",
+            "Definir pessoa de apoio para deslocamentos ou consultas",
+            "Registrar contatos úteis",
+            "Registrar pendências de documentos",
+            "Registrar pendências de consulta",
+            "Registrar pendências de exames ou testes",
+            "Registrar dúvidas para a próxima consulta",
+            "Registrar observações livres dos primeiros dias em casa"
+        ]
+    }
+]
+
+
 def popular_checklist_primeiros_passos():
     sessao = SessaoBanco()
 
@@ -193,6 +394,50 @@ def popular_checklist_primeiros_passos():
         sessao.close()
 
 
+def popular_demais_checklists_oficiais():
+    sessao = SessaoBanco()
+
+    try:
+        for dados_checklist in checklists_oficiais:
+            checklist = sessao.query(Checklist).filter_by(
+                titulo=dados_checklist["titulo"],
+                origem="sistema"
+            ).first()
+
+            if checklist is None:
+                checklist = Checklist(
+                    titulo=dados_checklist["titulo"],
+                    descricao=dados_checklist["descricao"],
+                    origem="sistema",
+                    usuario_id=None
+                )
+                sessao.add(checklist)
+                sessao.commit()
+                sessao.refresh(checklist)
+
+            for ordem, texto in enumerate(dados_checklist["itens"], start=1):
+                item_existente = sessao.query(ItemChecklist).filter_by(
+                    checklist_id=checklist.id,
+                    ordem=ordem
+                ).first()
+
+                if item_existente is None:
+                    novo_item = ItemChecklist(
+                        checklist_id=checklist.id,
+                        texto=texto,
+                        ordem=ordem,
+                        obrigatorio=1
+                    )
+                    sessao.add(novo_item)
+
+            sessao.commit()
+
+        total_checklists = sessao.query(Checklist).filter_by(origem="sistema").count()
+        print(f"Checklists oficiais criados/atualizados: {total_checklists}.")
+    finally:
+        sessao.close()
+
+
 def popular_mensagens_apoio():
     sessao = SessaoBanco()
 
@@ -219,4 +464,5 @@ def popular_mensagens_apoio():
 if __name__ == "__main__":
     Base.metadata.create_all(bind=motor)
     popular_checklist_primeiros_passos()
+    popular_demais_checklists_oficiais()
     popular_mensagens_apoio()
