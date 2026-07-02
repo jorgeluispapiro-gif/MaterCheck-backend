@@ -79,6 +79,8 @@ http://127.0.0.1:5000/docs
 - `GET /api/checklists/<id>/itens`
 - `GET /api/execucoes`
 - `POST /api/execucoes`
+- `DELETE /api/execucoes/<id>`
+- `GET /api/execucoes/<id>/respostas`
 - `POST /api/execucoes/<id>/respostas`
 - `GET /api/execucoes/<id>/metricas`
 - `GET /api/mensagens/apoio`

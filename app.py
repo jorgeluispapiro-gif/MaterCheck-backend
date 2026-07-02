@@ -272,8 +272,54 @@ class Execucoes(Resource):
             sessao.close()
 
 
+@api.route('/execucoes/<int:id>')
+class ExecucaoPorId(Resource):
+
+    def delete(self, id):
+        sessao = SessaoBanco()
+
+        try:
+            execucao = sessao.query(Execucao).filter_by(id=id).first()
+
+            if execucao is None:
+                return {'mensagem': 'Execução não encontrada.'}, 404
+
+            sessao.delete(execucao)
+            sessao.commit()
+
+            return {'mensagem': 'Execução excluída com sucesso.'}, 200
+        finally:
+            sessao.close()
+
+
 @api.route('/execucoes/<int:id>/respostas')
 class RespostasDaExecucao(Resource):
+
+    def get(self, id):
+        sessao = SessaoBanco()
+
+        try:
+            execucao = sessao.query(Execucao).filter_by(id=id).first()
+
+            if execucao is None:
+                return {'mensagem': 'Execução não encontrada.'}, 404
+
+            respostas = sessao.query(RespostaItem).filter_by(execucao_id=id).all()
+            resultado = []
+
+            for resposta in respostas:
+                resultado.append({
+                    'id': resposta.id,
+                    'execucao_id': resposta.execucao_id,
+                    'item_id': resposta.item_id,
+                    'status': resposta.status,
+                    'comentario': resposta.comentario,
+                    'data_resposta': resposta.data_resposta.isoformat()
+                })
+
+            return resultado, 200
+        finally:
+            sessao.close()
 
     @api.expect(modelo_resposta_item)
     def post(self, id):
